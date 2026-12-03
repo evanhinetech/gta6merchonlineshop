@@ -1,122 +1,505 @@
 {
   "vendor": "Palm & Pistons",
   "currency": "GBP",
-  "notes": "Prices are in GBP and include UK VAT. Weights are in grams. Edit this file, then run `npm run sync` (or the 'Sync catalogue to Shopify' GitHub Action) to push changes to the store. Products are matched by handle, so re-running is safe.",
+  "notes": "Prices are in GBP and include UK VAT. Weights are in grams. Edit this file, then run `npm run sync` (or the 'Sync catalogue to Shopify' GitHub Action) to push changes to the store. Products are matched by handle, so re-running is safe. Images live in catalog/images (drawn by artwork/generate.py) and are only attached to products that have no images yet.",
   "products": [
     {
       "handle": "neon-coast-acrylic-keyring",
       "title": "Neon Coast Acrylic Keyring",
       "productType": "Keyring",
-      "tags": ["keyring", "car-culture", "under-10"],
+      "tags": [
+        "keyring",
+        "car-culture",
+        "under-10"
+      ],
       "descriptionHtml": "<p>A chunky double-sided acrylic keyring with our own neon coast artwork. Tough enough for car keys, small enough for a bag zip.</p><ul><li>5 cm clear acrylic, printed both sides</li><li>Silver split ring and chain</li><li>Designed and made by us</li></ul>",
-      "options": [{ "name": "Design", "values": ["Sunset Strip", "Night Drive", "Flamingo Getaway"] }],
+      "options": [
+        {
+          "name": "Design",
+          "values": [
+            "Sunset Strip",
+            "Night Drive",
+            "Flamingo Getaway"
+          ]
+        }
+      ],
       "variants": [
-        { "options": { "Design": "Sunset Strip" }, "sku": "PP-KEY-SUN", "price": "5.99", "grams": 20 },
-        { "options": { "Design": "Night Drive" }, "sku": "PP-KEY-NIGHT", "price": "5.99", "grams": 20 },
-        { "options": { "Design": "Flamingo Getaway" }, "sku": "PP-KEY-FLAM", "price": "5.99", "grams": 20 }
+        {
+          "options": {
+            "Design": "Sunset Strip"
+          },
+          "sku": "PP-KEY-SUN",
+          "price": "5.99",
+          "grams": 20
+        },
+        {
+          "options": {
+            "Design": "Night Drive"
+          },
+          "sku": "PP-KEY-NIGHT",
+          "price": "5.99",
+          "grams": 20
+        },
+        {
+          "options": {
+            "Design": "Flamingo Getaway"
+          },
+          "sku": "PP-KEY-FLAM",
+          "price": "5.99",
+          "grams": 20
+        }
+      ],
+      "images": [
+        {
+          "file": "catalog/images/keyring-sunset-strip.jpg",
+          "alt": "Acrylic keyring with the Sunset Strip design",
+          "variants": [
+            "PP-KEY-SUN"
+          ]
+        },
+        {
+          "file": "catalog/images/keyring-night-drive.jpg",
+          "alt": "Acrylic keyring with the Night Drive design",
+          "variants": [
+            "PP-KEY-NIGHT"
+          ]
+        },
+        {
+          "file": "catalog/images/keyring-flamingo-getaway.jpg",
+          "alt": "Acrylic keyring with the Flamingo Getaway design",
+          "variants": [
+            "PP-KEY-FLAM"
+          ]
+        }
       ]
     },
     {
       "handle": "fridge-magnet-set",
       "title": "Fridge Magnet Set (3 pack)",
       "productType": "Magnet",
-      "tags": ["magnet", "home", "under-10"],
+      "tags": [
+        "magnet",
+        "home",
+        "under-10"
+      ],
       "descriptionHtml": "<p>Three glossy fridge magnets, one of each design: Sunset Strip, Night Drive and Flamingo Getaway.</p><ul><li>Each about 7 × 5 cm</li><li>Strong flexible magnetic backing</li></ul>",
       "options": [],
-      "variants": [{ "options": {}, "sku": "PP-MAG-3", "price": "6.99", "grams": 40 }]
+      "variants": [
+        {
+          "options": {},
+          "sku": "PP-MAG-3",
+          "price": "6.99",
+          "grams": 40
+        }
+      ],
+      "images": [
+        {
+          "file": "catalog/images/magnet-set.jpg",
+          "alt": "Three fridge magnets: Sunset Strip, Night Drive and Flamingo Getaway"
+        }
+      ]
     },
     {
       "handle": "neon-coast-art-poster",
       "title": "Neon Coast Art Poster",
       "productType": "Poster",
-      "tags": ["poster", "home", "wall-art"],
+      "tags": [
+        "poster",
+        "home",
+        "wall-art"
+      ],
       "descriptionHtml": "<p>A bold art print for your gaming setup or bedroom wall, printed on thick 200gsm satin paper. Ships rolled in a tube.</p><p>Frame not included.</p>",
       "options": [
-        { "name": "Size", "values": ["A4", "A3", "A2"] },
-        { "name": "Design", "values": ["Sunset Strip", "Night Drive"] }
+        {
+          "name": "Size",
+          "values": [
+            "A4",
+            "A3",
+            "A2"
+          ]
+        },
+        {
+          "name": "Design",
+          "values": [
+            "Sunset Strip",
+            "Night Drive"
+          ]
+        }
       ],
       "variants": [
-        { "options": { "Size": "A4", "Design": "Sunset Strip" }, "sku": "PP-POS-A4-SUN", "price": "9.99", "grams": 120 },
-        { "options": { "Size": "A4", "Design": "Night Drive" }, "sku": "PP-POS-A4-NIGHT", "price": "9.99", "grams": 120 },
-        { "options": { "Size": "A3", "Design": "Sunset Strip" }, "sku": "PP-POS-A3-SUN", "price": "14.99", "grams": 180 },
-        { "options": { "Size": "A3", "Design": "Night Drive" }, "sku": "PP-POS-A3-NIGHT", "price": "14.99", "grams": 180 },
-        { "options": { "Size": "A2", "Design": "Sunset Strip" }, "sku": "PP-POS-A2-SUN", "price": "19.99", "grams": 280 },
-        { "options": { "Size": "A2", "Design": "Night Drive" }, "sku": "PP-POS-A2-NIGHT", "price": "19.99", "grams": 280 }
+        {
+          "options": {
+            "Size": "A4",
+            "Design": "Sunset Strip"
+          },
+          "sku": "PP-POS-A4-SUN",
+          "price": "9.99",
+          "grams": 120
+        },
+        {
+          "options": {
+            "Size": "A4",
+            "Design": "Night Drive"
+          },
+          "sku": "PP-POS-A4-NIGHT",
+          "price": "9.99",
+          "grams": 120
+        },
+        {
+          "options": {
+            "Size": "A3",
+            "Design": "Sunset Strip"
+          },
+          "sku": "PP-POS-A3-SUN",
+          "price": "14.99",
+          "grams": 180
+        },
+        {
+          "options": {
+            "Size": "A3",
+            "Design": "Night Drive"
+          },
+          "sku": "PP-POS-A3-NIGHT",
+          "price": "14.99",
+          "grams": 180
+        },
+        {
+          "options": {
+            "Size": "A2",
+            "Design": "Sunset Strip"
+          },
+          "sku": "PP-POS-A2-SUN",
+          "price": "19.99",
+          "grams": 280
+        },
+        {
+          "options": {
+            "Size": "A2",
+            "Design": "Night Drive"
+          },
+          "sku": "PP-POS-A2-NIGHT",
+          "price": "19.99",
+          "grams": 280
+        }
+      ],
+      "images": [
+        {
+          "file": "catalog/images/poster-sunset-strip.jpg",
+          "alt": "Sunset Strip art poster on a wall",
+          "variants": [
+            "PP-POS-A4-SUN",
+            "PP-POS-A3-SUN",
+            "PP-POS-A2-SUN"
+          ]
+        },
+        {
+          "file": "catalog/images/poster-night-drive.jpg",
+          "alt": "Night Drive art poster on a wall",
+          "variants": [
+            "PP-POS-A4-NIGHT",
+            "PP-POS-A3-NIGHT",
+            "PP-POS-A2-NIGHT"
+          ]
+        }
       ]
     },
     {
       "handle": "car-air-freshener",
       "title": "Car Air Freshener",
       "productType": "Air Freshener",
-      "tags": ["air-freshener", "car-culture", "under-10"],
+      "tags": [
+        "air-freshener",
+        "car-culture",
+        "under-10"
+      ],
       "descriptionHtml": "<p>A hanging card air freshener printed with our Night Drive artwork, so your car smells as good as it looks. Lasts up to 4 weeks.</p><p>Pick your scent.</p>",
-      "options": [{ "name": "Scent", "values": ["Black Ice", "Cherry", "Coconut", "New Car"] }],
+      "options": [
+        {
+          "name": "Scent",
+          "values": [
+            "Black Ice",
+            "Cherry",
+            "Coconut",
+            "New Car"
+          ]
+        }
+      ],
       "variants": [
-        { "options": { "Scent": "Black Ice" }, "sku": "PP-AIR-ICE", "price": "4.49", "grams": 15 },
-        { "options": { "Scent": "Cherry" }, "sku": "PP-AIR-CHERRY", "price": "4.49", "grams": 15 },
-        { "options": { "Scent": "Coconut" }, "sku": "PP-AIR-COCO", "price": "4.49", "grams": 15 },
-        { "options": { "Scent": "New Car" }, "sku": "PP-AIR-NEW", "price": "4.49", "grams": 15 }
+        {
+          "options": {
+            "Scent": "Black Ice"
+          },
+          "sku": "PP-AIR-ICE",
+          "price": "4.49",
+          "grams": 15
+        },
+        {
+          "options": {
+            "Scent": "Cherry"
+          },
+          "sku": "PP-AIR-CHERRY",
+          "price": "4.49",
+          "grams": 15
+        },
+        {
+          "options": {
+            "Scent": "Coconut"
+          },
+          "sku": "PP-AIR-COCO",
+          "price": "4.49",
+          "grams": 15
+        },
+        {
+          "options": {
+            "Scent": "New Car"
+          },
+          "sku": "PP-AIR-NEW",
+          "price": "4.49",
+          "grams": 15
+        }
+      ],
+      "images": [
+        {
+          "file": "catalog/images/air-freshener-black-ice.jpg",
+          "alt": "Night Drive car air freshener, Black Ice scent",
+          "variants": [
+            "PP-AIR-ICE"
+          ]
+        },
+        {
+          "file": "catalog/images/air-freshener-cherry.jpg",
+          "alt": "Night Drive car air freshener, Cherry scent",
+          "variants": [
+            "PP-AIR-CHERRY"
+          ]
+        },
+        {
+          "file": "catalog/images/air-freshener-coconut.jpg",
+          "alt": "Night Drive car air freshener, Coconut scent",
+          "variants": [
+            "PP-AIR-COCO"
+          ]
+        },
+        {
+          "file": "catalog/images/air-freshener-new-car.jpg",
+          "alt": "Night Drive car air freshener, New Car scent",
+          "variants": [
+            "PP-AIR-NEW"
+          ]
+        }
       ]
     },
     {
       "handle": "gaming-mousepad",
       "title": "Gaming Mousepad",
       "productType": "Mousepad",
-      "tags": ["mousepad", "desk-setup"],
+      "tags": [
+        "mousepad",
+        "desk-setup"
+      ],
       "descriptionHtml": "<p>A smooth-glide cloth mousepad with a non-slip rubber base and stitched edges, printed with our Sunset Strip artwork.</p><ul><li>Standard: 25 × 21 cm, 3 mm thick</li><li>XL desk mat: 80 × 30 cm, 4 mm thick</li></ul>",
-      "options": [{ "name": "Size", "values": ["Standard", "XL Desk Mat"] }],
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "Standard",
+            "XL Desk Mat"
+          ]
+        }
+      ],
       "variants": [
-        { "options": { "Size": "Standard" }, "sku": "PP-PAD-STD", "price": "12.99", "grams": 200 },
-        { "options": { "Size": "XL Desk Mat" }, "sku": "PP-PAD-XL", "price": "24.99", "grams": 650 }
+        {
+          "options": {
+            "Size": "Standard"
+          },
+          "sku": "PP-PAD-STD",
+          "price": "12.99",
+          "grams": 200
+        },
+        {
+          "options": {
+            "Size": "XL Desk Mat"
+          },
+          "sku": "PP-PAD-XL",
+          "price": "24.99",
+          "grams": 650
+        }
+      ],
+      "images": [
+        {
+          "file": "catalog/images/mousepad-standard.jpg",
+          "alt": "Standard Sunset Strip mousepad on a desk",
+          "variants": [
+            "PP-PAD-STD"
+          ]
+        },
+        {
+          "file": "catalog/images/mousepad-xl.jpg",
+          "alt": "XL Sunset Strip desk mat with a keyboard",
+          "variants": [
+            "PP-PAD-XL"
+          ]
+        }
       ]
     },
     {
       "handle": "vinyl-sticker-pack",
       "title": "Vinyl Sticker Pack (6 pack)",
       "productType": "Sticker",
-      "tags": ["sticker", "car-culture", "under-10"],
+      "tags": [
+        "sticker",
+        "car-culture",
+        "under-10"
+      ],
       "descriptionHtml": "<p>Six waterproof die-cut vinyl stickers for your laptop, console, water bottle or car window.</p><ul><li>Sizes from 5 to 8 cm</li><li>Weather and scratch resistant</li></ul>",
       "options": [],
-      "variants": [{ "options": {}, "sku": "PP-STK-6", "price": "4.99", "grams": 20 }]
+      "variants": [
+        {
+          "options": {},
+          "sku": "PP-STK-6",
+          "price": "4.99",
+          "grams": 20
+        }
+      ],
+      "images": [
+        {
+          "file": "catalog/images/sticker-pack.jpg",
+          "alt": "Six die-cut vinyl stickers"
+        }
+      ]
     },
     {
       "handle": "enamel-pin",
       "title": "Enamel Pin",
       "productType": "Pin",
-      "tags": ["pin", "under-10"],
+      "tags": [
+        "pin",
+        "under-10"
+      ],
       "descriptionHtml": "<p>A hard enamel pin with a gold finish and a double rubber clutch back. Looks great on a jacket, bag or lanyard.</p><ul><li>About 3 cm</li><li>Comes on a printed backing card</li></ul>",
-      "options": [{ "name": "Design", "values": ["Flamingo Getaway", "Night Drive"] }],
+      "options": [
+        {
+          "name": "Design",
+          "values": [
+            "Flamingo Getaway",
+            "Night Drive"
+          ]
+        }
+      ],
       "variants": [
-        { "options": { "Design": "Flamingo Getaway" }, "sku": "PP-PIN-FLAM", "price": "7.99", "grams": 20 },
-        { "options": { "Design": "Night Drive" }, "sku": "PP-PIN-NIGHT", "price": "7.99", "grams": 20 }
+        {
+          "options": {
+            "Design": "Flamingo Getaway"
+          },
+          "sku": "PP-PIN-FLAM",
+          "price": "7.99",
+          "grams": 20
+        },
+        {
+          "options": {
+            "Design": "Night Drive"
+          },
+          "sku": "PP-PIN-NIGHT",
+          "price": "7.99",
+          "grams": 20
+        }
+      ],
+      "images": [
+        {
+          "file": "catalog/images/pin-flamingo-getaway.jpg",
+          "alt": "Flamingo Getaway enamel pin on its backing card",
+          "variants": [
+            "PP-PIN-FLAM"
+          ]
+        },
+        {
+          "file": "catalog/images/pin-night-drive.jpg",
+          "alt": "Night Drive enamel pin on its backing card",
+          "variants": [
+            "PP-PIN-NIGHT"
+          ]
+        }
       ]
     },
     {
       "handle": "ceramic-mug",
       "title": "Ceramic Mug (11oz)",
       "productType": "Mug",
-      "tags": ["mug", "home", "desk-setup"],
+      "tags": [
+        "mug",
+        "home",
+        "desk-setup"
+      ],
       "descriptionHtml": "<p>A glossy white 11oz ceramic mug with our Sunset Strip artwork wrapped all the way round. For coffee during long gaming sessions.</p><ul><li>Dishwasher and microwave safe</li></ul>",
       "options": [],
-      "variants": [{ "options": {}, "sku": "PP-MUG-11", "price": "11.99", "grams": 450 }]
+      "variants": [
+        {
+          "options": {},
+          "sku": "PP-MUG-11",
+          "price": "11.99",
+          "grams": 450
+        }
+      ],
+      "images": [
+        {
+          "file": "catalog/images/mug.jpg",
+          "alt": "White ceramic mug with the Sunset Strip design"
+        }
+      ]
     },
     {
       "handle": "coaster-set",
       "title": "Coaster Set (4 pack)",
       "productType": "Coaster",
-      "tags": ["coaster", "home", "desk-setup", "under-10"],
+      "tags": [
+        "coaster",
+        "home",
+        "desk-setup",
+        "under-10"
+      ],
       "descriptionHtml": "<p>Four cork-backed coasters with a glossy top, one in each of our designs. Stop your drink marking the desk.</p><ul><li>9.5 cm square</li></ul>",
       "options": [],
-      "variants": [{ "options": {}, "sku": "PP-COA-4", "price": "9.99", "grams": 250 }]
+      "variants": [
+        {
+          "options": {},
+          "sku": "PP-COA-4",
+          "price": "9.99",
+          "grams": 250
+        }
+      ],
+      "images": [
+        {
+          "file": "catalog/images/coaster-set.jpg",
+          "alt": "Four coasters on a wooden table"
+        }
+      ]
     },
     {
       "handle": "glovebox-bundle",
       "title": "Glovebox Bundle",
       "productType": "Bundle",
-      "tags": ["bundle", "car-culture", "gift"],
+      "tags": [
+        "bundle",
+        "car-culture",
+        "gift"
+      ],
       "descriptionHtml": "<p>The car lover's starter kit: an acrylic keyring, a car air freshener and a 6-pack of vinyl stickers, at a lower price than buying them separately.</p><p>Choose your keyring design and air freshener scent in the order notes, or we'll surprise you.</p>",
       "options": [],
-      "variants": [{ "options": {}, "sku": "PP-BUN-GLOVE", "price": "12.99", "compareAtPrice": "15.47", "grams": 60 }]
+      "variants": [
+        {
+          "options": {},
+          "sku": "PP-BUN-GLOVE",
+          "price": "12.99",
+          "compareAtPrice": "15.47",
+          "grams": 60
+        }
+      ],
+      "images": [
+        {
+          "file": "catalog/images/glovebox-bundle.jpg",
+          "alt": "Glovebox Bundle: keyring, air freshener and stickers"
+        }
+      ]
     }
   ]
 }

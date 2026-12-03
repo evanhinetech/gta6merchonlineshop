@@ -96,11 +96,62 @@ async function publish(id) {
   failOnUserErrors(`publishing ${id}`, data.publishablePublish.userErrors);
 }
 
+// Images are fetched by Shopify from a public URL: by default this repo on GitHub.
+const repo = process.env.GITHUB_REPOSITORY ?? "evanhinetech/gta6merchonlineshop";
+const imageBase = (process.env.IMAGE_BASE_URL ?? `https://raw.githubusercontent.com/${repo}/main`).replace(/\/$/, "");
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Adds a product's images, but only if it has none yet, so re-running never duplicates them.
+async function attachImages(p, product) {
+  if (!p.images?.length || product.media.nodes.length > 0) return;
+  const added = await gql(
+    `mutation($handle: String!, $media: [CreateMediaInput!]) {
+      productUpdate(identifier: { handle: $handle }, media: $media) {
+        product { media(first: 50) { nodes { id alt } } }
+        userErrors { field message }
+      }
+    }`,
+    {
+      handle: p.handle,
+      media: p.images.map((img) => ({ mediaContentType: "IMAGE", originalSource: `${imageBase}/${img.file}`, alt: img.alt })),
+    },
+  );
+  failOnUserErrors(`images for ${p.handle}`, added.productUpdate.userErrors);
+  const mediaByAlt = new Map(added.productUpdate.product.media.nodes.map((m) => [m.alt, m.id]));
+  const variantIdBySku = new Map(product.variants.nodes.map((v) => [v.sku, v.id]));
+  const variantMedia = [];
+  for (const img of p.images) {
+    for (const sku of img.variants ?? []) {
+      if (mediaByAlt.has(img.alt) && variantIdBySku.has(sku)) {
+        variantMedia.push({ variantId: variantIdBySku.get(sku), mediaIds: [mediaByAlt.get(img.alt)] });
+      }
+    }
+  }
+  if (variantMedia.length) {
+    // Shopify has to finish downloading the images before variants can use them.
+    for (let attempt = 0; attempt < 10; attempt++) {
+      const linked = await gql(
+        `mutation($productId: ID!, $variantMedia: [ProductVariantAppendMediaInput!]!) {
+          productVariantAppendMedia(productId: $productId, variantMedia: $variantMedia) {
+            userErrors { field message }
+          }
+        }`,
+        { productId: product.id, variantMedia },
+      );
+      const errs = linked.productVariantAppendMedia.userErrors;
+      if (!errs.length) break;
+      if (attempt === 9) failOnUserErrors(`variant images for ${p.handle}`, errs);
+      await sleep(3000);
+    }
+  }
+  console.log(`  + ${p.images.length} image(s)`);
+}
+
 for (const p of catalog.products.products) {
   const data = await gql(
     `mutation($handle: String!, $input: ProductSetInput!) {
       productSet(identifier: { handle: $handle }, input: $input, synchronous: true) {
-        product { id handle }
+        product { id handle media(first: 1) { nodes { id } } variants(first: 100) { nodes { id sku } } }
         userErrors { field message }
       }
     }`,
@@ -109,6 +160,7 @@ for (const p of catalog.products.products) {
   failOnUserErrors(`product ${p.handle}`, data.productSet.userErrors);
   await publish(data.productSet.product.id);
   console.log(`✓ product ${p.handle}`);
+  await attachImages(p, data.productSet.product);
 }
 
 for (const c of catalog.collections.collections) {

@@ -1,5 +1,6 @@
 // Loads and validates catalog/products.json and catalog/collections.json.
 import { readFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
@@ -54,6 +55,15 @@ export function validateCatalog({ products, collections }) {
       const key = options.map((o) => chosen[o.name]).join(" / ");
       if (combos.has(key)) errors.push(`${vw}: same options as another variant (${key || "no options"})`);
       combos.add(key);
+    }
+
+    const productSkus = new Set(p.variants.map((v) => v.sku));
+    for (const img of p.images ?? []) {
+      if (!img.file || !existsSync(path.join(root, img.file))) errors.push(`${where}: image file not found: ${img.file}`);
+      if (!img.alt) errors.push(`${where}: image ${img.file} needs alt text`);
+      for (const sku of img.variants ?? []) {
+        if (!productSkus.has(sku)) errors.push(`${where}: image ${img.file} names unknown variant ${sku}`);
+      }
     }
   }
 
