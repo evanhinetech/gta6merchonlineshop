@@ -1,0 +1,70 @@
+name: Pull theme from Shopify
+
+# Copies the store's live theme into the `shopify-theme` branch (theme files at the
+# branch root, which is the layout Shopify's GitHub integration needs).
+# Run it once, then connect that branch in Shopify admin: Online Store > Themes >
+# Add theme > Connect from GitHub. After that, Shopify keeps the branch and theme in
+# sync both ways, and you only need this workflow again to re-copy the live theme.
+#
+# Needs repository secrets:
+#   SHOPIFY_STORE            e.g. palm-and-pistons.myshopify.com
+#   SHOPIFY_CLI_THEME_TOKEN  password from the Theme Access app in your store
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pull-theme
+  cancel-in-progress: false
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Shopify CLI
+        run: npm install -g @shopify/cli@latest
+
+      - name: Pull the live theme
+        env:
+          SHOPIFY_FLAG_STORE: ${{ secrets.SHOPIFY_STORE }}
+          SHOPIFY_CLI_THEME_TOKEN: ${{ secrets.SHOPIFY_CLI_THEME_TOKEN }}
+          SHOPIFY_FLAG_NO_INPUT: "1"
+        run: |
+          if [ -z "$SHOPIFY_FLAG_STORE" ] || [ -z "$SHOPIFY_CLI_THEME_TOKEN" ]; then
+            echo "::error::Add the SHOPIFY_STORE and SHOPIFY_CLI_THEME_TOKEN repository secrets first (see README.md)."
+            exit 1
+          fi
+          shopify theme pull --live --path "$RUNNER_TEMP/theme" --no-color
+
+      - name: Commit to the shopify-theme branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin shopify-theme > /dev/null; then
+            git fetch origin shopify-theme
+            git checkout -B shopify-theme origin/shopify-theme
+          else
+            git checkout --orphan shopify-theme
+          fi
+          git rm -r -q --cached --ignore-unmatch . > /dev/null
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -R "$RUNNER_TEMP/theme/." .
+          git add -A
+          if git diff --cached --quiet; then
+            echo "The branch already matches the live theme. Nothing to commit."
+            exit 0
+          fi
+          git commit -q -m "Pull live theme from Shopify"
+          git push origin shopify-theme
+          echo "Theme files are on the shopify-theme branch."

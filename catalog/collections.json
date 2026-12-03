@@ -1,0 +1,26 @@
+{
+  "notes": "Smart collections: each one automatically includes every product carrying any of its tags. Collections are matched by handle; an existing collection is left as it is.",
+  "collections": [
+    {
+      "handle": "car-culture",
+      "title": "Car Culture",
+      "descriptionHtml": "<p>Keyrings, air fresheners and stickers for your ride.</p>",
+      "sortOrder": "BEST_SELLING",
+      "tags": ["car-culture"]
+    },
+    {
+      "handle": "desk-and-home",
+      "title": "Desk & Home",
+      "descriptionHtml": "<p>Upgrade your gaming setup and your walls.</p>",
+      "sortOrder": "BEST_SELLING",
+      "tags": ["desk-setup", "home"]
+    },
+    {
+      "handle": "under-10",
+      "title": "Under £10",
+      "descriptionHtml": "<p>Small gifts and stocking fillers.</p>",
+      "sortOrder": "PRICE_ASC",
+      "tags": ["under-10"]
+    }
+  ]
+}
