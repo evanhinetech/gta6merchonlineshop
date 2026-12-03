@@ -1,0 +1,27 @@
+name: Check catalogue
+
+on:
+  push:
+    branches-ignore: [shopify-theme]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-catalog.mjs
+      - run: node --test "tests/*.test.mjs"
+      - name: CSV export is up to date
+        run: |
+          node scripts/build-shopify-csv.mjs
+          git diff --exit-code catalog/shopify-products-import.csv || {
+            echo "::error::Run 'npm run csv' and commit catalog/shopify-products-import.csv"
+            exit 1
+          }

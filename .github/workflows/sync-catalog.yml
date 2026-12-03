@@ -1,0 +1,50 @@
+name: Sync catalogue to Shopify
+
+# Pushes catalog/products.json and catalog/collections.json to the store.
+# Run it from the Actions tab after editing the catalogue.
+#
+# Needs repository secrets:
+#   SHOPIFY_STORE          e.g. palm-and-pistons.myshopify.com
+#   SHOPIFY_CLIENT_ID      } from your Dev Dashboard app (see README.md)
+#   SHOPIFY_CLIENT_SECRET  }
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only show what would change"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-catalog
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check the catalogue
+        run: node scripts/check-catalog.mjs
+
+      - name: Sync
+        env:
+          SHOPIFY_STORE: ${{ secrets.SHOPIFY_STORE }}
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+          SHOPIFY_ADMIN_TOKEN: ${{ secrets.SHOPIFY_ADMIN_TOKEN }}
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            node scripts/sync-catalog.mjs --dry-run
+          else
+            node scripts/sync-catalog.mjs
+          fi
