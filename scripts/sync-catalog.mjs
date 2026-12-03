@@ -105,14 +105,14 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function attachImages(p, product) {
   if (!p.images?.length || product.media.nodes.length > 0) return;
   const added = await gql(
-    `mutation($handle: String!, $media: [CreateMediaInput!]) {
-      productUpdate(identifier: { handle: $handle }, media: $media) {
+    `mutation($id: ID!, $media: [CreateMediaInput!]) {
+      productUpdate(product: { id: $id }, media: $media) {
         product { media(first: 50) { nodes { id alt } } }
         userErrors { field message }
       }
     }`,
     {
-      handle: p.handle,
+      id: product.id,
       media: p.images.map((img) => ({ mediaContentType: "IMAGE", originalSource: `${imageBase}/${img.file}`, alt: img.alt })),
     },
   );
