@@ -13,6 +13,9 @@ code:
 | `catalog/collections.json` | The smart collections and the tags that fill them |
 | `catalog/shopify-products-import.csv` | The same products as a Shopify import file (generated) |
 | `scripts/` | Check the catalogue, push it to Shopify, rebuild the CSV |
+| `catalog/images/` | Product mockup images shown in the store |
+| `artwork/` | Draws the three designs, the mockups (`generate.py`) and the print files (`print_files.py`) |
+| `print/` | Print-ready PDFs and 300 dpi PNGs for every printed product, with sizes in `print/README.md` |
 | `tests/` | Tests for the catalogue and scripts |
 | `.github/workflows/` | GitHub Actions that check, sync and pull the theme |
 | `shopify-theme` branch | The store's theme code, once you run **Pull theme from Shopify** (see below) |

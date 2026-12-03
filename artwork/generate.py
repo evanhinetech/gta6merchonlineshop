@@ -98,8 +98,8 @@ DEFS = f"""
     <stop offset="0" stop-color="#3a1a6b"/><stop offset="1" stop-color="{NAVY}"/>
   </linearGradient>
   <mask id="ss-stripes">
-    <rect x="0" y="0" width="400" height="500" fill="#fff"/>
-    {''.join(f'<rect x="0" y="{230 + i * 17}" width="400" height="{3 + i * 1.6}" fill="#000"/>' for i in range(6))}
+    <rect x="-2000" y="0" width="6000" height="500" fill="#fff"/>
+    {''.join(f'<rect x="-2000" y="{230 + i * 17}" width="6000" height="{3 + i * 1.6}" fill="#000"/>' for i in range(6))}
   </mask>
 
   <!-- Night Drive -->
@@ -113,7 +113,7 @@ DEFS = f"""
   <linearGradient id="nd-ground" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#140a2a"/><stop offset="1" stop-color="#05030d"/>
   </linearGradient>
-  <clipPath id="nd-groundclip"><rect x="0" y="300" width="400" height="200"/></clipPath>
+  <clipPath id="nd-groundclip"><rect x="-2000" y="300" width="6000" height="200"/></clipPath>
 
   <!-- Flamingo Getaway -->
   <linearGradient id="fg-bg" x1="0" y1="0" x2="0" y2="1">
@@ -185,71 +185,114 @@ def flamingo(x, y, s=1.0):
     </g>"""
 
 
-def sunset_strip():
+def stars(W, n, top, depth, opacity, seed):
+    """Scatters n small stars across the sky, always in the same places for a given seed."""
+    out, state = [], seed * 9973 + 1
+    for i in range(n):
+        state = (state * 1103515245 + 12345) % 2**31
+        x = state % 10000 / 10000 * W
+        state = (state * 1103515245 + 12345) % 2**31
+        y = top + state % 10000 / 10000 * depth
+        out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{1 + (i % 3 == 0)}" fill="#fff" opacity="{opacity}"/>')
+    return "".join(out)
+
+
+def sunset_strip(W=400, title=True, tagline=True):
+    """Sunset over the sea between palms. W is the artwork width; the height is always 500."""
+    c = W / 2
+    extra_palms = ""
+    if W > 700:
+        extra_palms = palm(W * 0.06, 350, 0.75) + palm(W * 0.94, 352, 0.7, flip=True)
     return f"""
-    <rect width="400" height="500" fill="url(#ss-sky)"/>
-    {''.join(f'<circle cx="{(i * 97) % 400}" cy="{20 + (i * 53) % 160}" r="{1 + i % 2}" fill="#fff" opacity=".7"/>' for i in range(14))}
-    <circle cx="200" cy="270" r="120" fill="url(#ss-sun)" mask="url(#ss-stripes)"/>
-    <rect x="0" y="330" width="400" height="170" fill="url(#ss-sea)"/>
-    {''.join(f'<rect x="{200 - w / 2}" y="{345 + i * 16}" width="{w}" height="4" rx="2" fill="{YELLOW}" opacity="{0.75 - i * 0.1}"/>' for i, w in enumerate([210, 170, 130, 96, 64, 40]))}
-    {palm(70, 340, 1.05)}
-    {palm(345, 345, 0.85, flip=True)}
-    <text x="200" y="465" text-anchor="middle" font-family="Monoton" font-size="38" fill="{YELLOW}" filter="url(#glow)">SUNSET</text>
-    <text x="200" y="492" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="18" letter-spacing="10" fill="#fff">STRIP</text>
+    <rect width="{W}" height="500" fill="url(#ss-sky)"/>
+    {stars(W, int(14 * W / 400), 20, 160, 0.7, seed=3)}
+    <circle cx="{c}" cy="270" r="120" fill="url(#ss-sun)" mask="url(#ss-stripes)"/>
+    <rect x="0" y="330" width="{W}" height="170" fill="url(#ss-sea)"/>
+    {''.join(f'<rect x="{c - w / 2}" y="{345 + i * 16}" width="{w}" height="4" rx="2" fill="{YELLOW}" opacity="{0.75 - i * 0.1}"/>' for i, w in enumerate([210, 170, 130, 96, 64, 40]))}
+    {extra_palms}
+    {palm(W * 0.175, 340, 1.05)}
+    {palm(W - 55 if W <= 700 else W * 0.825, 345, 0.85, flip=True)}
+    {f'<text x="{c}" y="465" text-anchor="middle" font-family="Monoton" font-size="38" fill="{YELLOW}" filter="url(#glow)">SUNSET</text>' if title else ''}
+    {f'<text x="{c}" y="492" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="18" letter-spacing="10" fill="#fff">STRIP</text>' if tagline else ''}
     """
 
 
-def night_drive():
+def night_drive(W=400, title=True, tagline=True):
+    """Neon grid road at night with a retro coupe. W is the artwork width; the height is always 500."""
+    c = W / 2
     grid_h = "".join(
-        f'<line x1="0" y1="{300 + d}" x2="400" y2="{300 + d}" stroke="{CYAN}" stroke-width="{1 + d / 60:.1f}" opacity=".75"/>'
+        f'<line x1="0" y1="{300 + d}" x2="{W}" y2="{300 + d}" stroke="{CYAN}" stroke-width="{1 + d / 60:.1f}" opacity=".75"/>'
         for d in [6, 16, 30, 50, 78, 116, 166]
     )
     grid_v = "".join(
-        f'<line x1="{200 + i * 18}" y1="300" x2="{200 + i * 150}" y2="500" stroke="{CYAN}" stroke-width="1.6" opacity=".75"/>'
-        for i in range(-7, 8)
+        f'<line x1="{c + i * 18}" y1="300" x2="{c + i * 150}" y2="500" stroke="{CYAN}" stroke-width="1.6" opacity=".75"/>'
+        for i in range(-9, 10)
+    )
+    ridge = "M0,300 L60,250 L110,276 L170,232 L230,268 L290,238 L345,272 L400,246 L400,300Z"
+    first = c - 200 - 400 * math.ceil((c - 200) / 400)
+    mountains = "".join(
+        f'<path d="{ridge}" fill="#1d0b38" transform="translate({first + k * 400},0)"/>'
+        for k in range(int((W - first) // 400) + 2)
     )
     return f"""
-    <rect width="400" height="500" fill="url(#nd-sky)"/>
-    {''.join(f'<circle cx="{(i * 73 + 11) % 400}" cy="{15 + (i * 37) % 200}" r="{1 + (i % 3 == 0)}" fill="#fff" opacity=".8"/>' for i in range(26))}
-    <circle cx="200" cy="230" r="105" fill="url(#nd-sun)"/>
-    {''.join(f'<rect x="80" y="{252 + i * 13}" width="240" height="{2.5 + i}" fill="#3b1464"/>' for i in range(5))}
-    <path d="M0,300 L60,250 L110,276 L170,232 L230,268 L290,238 L345,272 L400,246 L400,300Z" fill="#1d0b38"/>
-    <rect x="0" y="300" width="400" height="200" fill="url(#nd-ground)"/>
+    <rect width="{W}" height="500" fill="url(#nd-sky)"/>
+    {stars(W, int(26 * W / 400), 15, 200, 0.8, seed=7)}
+    <circle cx="{c}" cy="230" r="105" fill="url(#nd-sun)"/>
+    {''.join(f'<rect x="{c - 120}" y="{252 + i * 13}" width="240" height="{2.5 + i}" fill="#3b1464"/>' for i in range(5))}
+    {mountains}
+    <rect x="0" y="300" width="{W}" height="200" fill="url(#nd-ground)"/>
     <g clip-path="url(#nd-groundclip)">{grid_h}{grid_v}</g>
-    {car(38, 392, 1.0)}
-    <text x="200" y="118" text-anchor="middle" font-family="Pacifico" font-size="62" fill="{HOTPINK}" filter="url(#glow)" transform="rotate(-6 200 100)">Night Drive</text>
-    <text x="200" y="478" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="14" letter-spacing="9" fill="{CYAN}">AFTER DARK CLUB</text>
+    {car(c - 162, 392, 1.0)}
+    {f'<text x="{c}" y="118" text-anchor="middle" font-family="Pacifico" font-size="62" fill="{HOTPINK}" filter="url(#glow)" transform="rotate(-6 {c} 100)">Night Drive</text>' if title else ''}
+    {f'<text x="{c}" y="478" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="14" letter-spacing="9" fill="{CYAN}">AFTER DARK CLUB</text>' if tagline else ''}
     """
 
 
-def flamingo_getaway():
+def flamingo_getaway(W=400, title=True, tagline=True):
+    """A flamingo in sunglasses in front of the sun. W is the artwork width; the height is always 500."""
+    c = W / 2
     leaves = "".join(
         f'<path d="M0,0 Q{60 + i * 8},{-20 - i * 6} {130 + i * 10},{-10 + i * 18} Q{60 + i * 6},{10 + i * 4} 0,0Z" '
         f'fill="#0b7a6a" transform="rotate({-30 + i * 22})"/>'
         for i in range(5)
     )
     return f"""
-    <rect width="400" height="500" fill="url(#fg-bg)"/>
-    <circle cx="200" cy="250" r="118" fill="{YELLOW}" opacity=".95"/>
+    <rect width="{W}" height="500" fill="url(#fg-bg)"/>
+    <circle cx="{c}" cy="250" r="118" fill="{YELLOW}" opacity=".95"/>
     <g transform="translate(-10,-10)">{leaves}</g>
-    <g transform="translate(410,-10) scale(-1,1)">{leaves}</g>
-    <ellipse cx="190" cy="392" rx="100" ry="10" fill="#0b7a6a" opacity=".25"/>
-    {flamingo(150, 392, 0.8)}
-    <rect x="0" y="405" width="400" height="95" fill="{PINK}"/>
-    <text x="200" y="456" text-anchor="middle" font-family="Pacifico" font-size="44" fill="#fff">Flamingo</text>
-    <text x="200" y="487" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="17" letter-spacing="9" fill="{INK}">GETAWAY</text>
+    <g transform="translate({W + 10},-10) scale(-1,1)">{leaves}</g>
+    <ellipse cx="{c - 10}" cy="392" rx="100" ry="10" fill="#0b7a6a" opacity=".25"/>
+    {flamingo(c - 50, 392, 0.8)}
+    <rect x="0" y="405" width="{W}" height="95" fill="{PINK}"/>
+    {f'<text x="{c}" y="{456 if tagline else 466}" text-anchor="middle" font-family="Pacifico" font-size="44" fill="#fff">Flamingo</text>' if title else ''}
+    {f'<text x="{c}" y="487" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="17" letter-spacing="9" fill="{INK}">GETAWAY</text>' if tagline else ''}
     """
 
 
-ARTS = {"sunset": sunset_strip, "night": night_drive, "flamingo": flamingo_getaway}
+def logo_art(W=400, title=True, tagline=True):
+    """The shop name on pink, used for the fourth coaster."""
+    c = W / 2
+    return f"""
+    <rect width="{W}" height="500" fill="{PINK}"/>
+    <text x="{c}" y="235" text-anchor="middle" font-family="Pacifico" font-size="96" fill="#fff">Palm &amp;</text>
+    <text x="{c}" y="355" text-anchor="middle" font-family="Pacifico" font-size="96" fill="#fff">Pistons</text>
+    """
 
 
-def art(key, x, y, w, h, clip=None):
-    """Places a 400x500 artwork into a box, cropping to fill it."""
+ARTS = {"sunset": sunset_strip, "night": night_drive, "flamingo": flamingo_getaway, "logo": logo_art}
+
+
+def art(key, x, y, w, h, clip=None, fit=False, title=True, tagline=True):
+    """Places an artwork into a box.
+
+    By default the 400-wide artwork is cropped to fill the box. With fit=True the
+    artwork is redrawn at the box's own shape instead, so nothing is cropped.
+    """
     clip_attr = f' clip-path="url(#{clip})"' if clip else ""
+    W = 500 * w / h if fit else 400
     return (
-        f'<g{clip_attr}><svg x="{x}" y="{y}" width="{w}" height="{h}" viewBox="0 0 400 500" '
-        f'preserveAspectRatio="xMidYMid slice">{ARTS[key]()}</svg></g>'
+        f'<g{clip_attr}><svg x="{x}" y="{y}" width="{w}" height="{h}" viewBox="0 0 {W:.3f} 500" '
+        f'preserveAspectRatio="xMidYMid slice">{ARTS[key](W, title=title, tagline=tagline)}</svg></g>'
     )
 
 
